@@ -15,6 +15,7 @@ import argparse
 import sys
 import textwrap
 
+from web.server import app as app
 from config import AUDIT_LOG_PATH, load_env
 from retriever import get_vectorstore
 from service import run_pipeline, submit_human_review
