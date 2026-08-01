@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+
+# ChromaDB persisted index
+data/chroma_db/
+
+# Audit trail (generated at runtime)
+data/audit_trail.jsonl
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# HuggingFace cache (optional)
+.cache/

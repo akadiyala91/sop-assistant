@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOP Compliance Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SOP Assistant</h1>
+          <p>Compliance Intelligence</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="query">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          Query SOPs
+        </button>
+        <button class="nav-item" data-view="audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Audit Trail
+        </button>
+        <button class="nav-item" data-view="docs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          SOP Library
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="tech-stack">
+          <span class="chip">LangGraph</span>
+          <span class="chip">Grok</span>
+          <span class="chip">ChromaDB</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- Query View -->
+      <section id="view-query" class="view active">
+        <header class="page-header">
+          <div>
+            <h2>Ask a Compliance Question</h2>
+            <p class="subtitle">Multi-agent pipeline with RAG retrieval, grounded drafting, and guardrail review</p>
+          </div>
+        </header>
+
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="eyebrow">Operational intelligence workspace</span>
+            <h3>Turn SOP knowledge into fast, audit-ready answers.</h3>
+            <p>Ask a compliance question, review the grounded response, and keep every decision in a clear audit trail.</p>
+          </div>
+          <div class="quick-stats" aria-label="System highlights">
+            <div class="stat-card">
+              <strong>RAG</strong>
+              <span>Grounded retrieval</span>
+            </div>
+            <div class="stat-card">
+              <strong>Review</strong>
+              <span>Human approval path</span>
+            </div>
+            <div class="stat-card">
+              <strong>Trace</strong>
+              <span>Full auditability</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workflow-steps" aria-label="How the workflow works">
+          <div class="workflow-step">
+            <span class="workflow-number">1</span>
+            <div>
+              <h4>Ask</h4>
+              <p>Submit a question about SOPs, deviations, or controls.</p>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <span class="workflow-number">2</span>
+            <div>
+              <h4>Retrieve</h4>
+              <p>Relevant documents are surfaced from the SOP library.</p>
+            </div>
+          </div>
+          <div class="workflow-step">
+            <span class="workflow-number">3</span>
+            <div>
+              <h4>Review</h4>
+              <p>The draft is checked before it is approved or rejected.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <article class="insight-card">
+            <h4>Fast triage</h4>
+            <p>Prioritize questions by routing them through the right compliance path.</p>
+          </article>
+          <article class="insight-card">
+            <h4>Transparent reasoning</h4>
+            <p>Inspect retrieved sources and confidence directly in the result panel.</p>
+          </article>
+          <article class="insight-card">
+            <h4>Governance ready</h4>
+            <p>Every action is captured for audit review and downstream follow-up.</p>
+          </article>
+        </div>
+
+        <div class="query-panel">
+          <textarea
+            id="question-input"
+            rows="3"
+            placeholder="e.g., What are the equipment cleaning steps after a batch run?"
+          ></textarea>
+          <div class="query-actions">
+            <div class="sample-questions">
+              <span class="label">Try:</span>
+              <button class="sample-btn" data-q="What are the equipment cleaning steps after a batch run?">Equipment cleaning</button>
+              <button class="sample-btn" data-q="We got an OOS result on tablet hardness — what do we do?">OOS deviation</button>
+              <button class="sample-btn" data-q="What is the purpose of a pharmaceutical quality system?">General GMP</button>
+            </div>
+            <button id="submit-btn" class="btn-primary">
+              <span class="btn-text">Run Pipeline</span>
+              <span class="btn-spinner hidden"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pipeline visualization -->
+        <div id="pipeline-viz" class="pipeline-viz hidden">
+          <div class="pipeline-step" data-step="router">
+            <div class="step-icon">1</div>
+            <span>Router</span>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step" data-step="retrieve">
+            <div class="step-icon">2</div>
+            <span>Retriever</span>
+          </div>
+          <div class="pipeline-arrow retrieve-only">→</div>
+          <div class="pipeline-step retrieve-only" data-step="draft">
+            <div class="step-icon">3</div>
+            <span>Drafter</span>
+          </div>
+          <div class="pipeline-step general-only hidden" data-step="general">
+            <div class="step-icon">2</div>
+            <span>General</span>
+          </div>
+          <div class="pipeline-arrow">→</div>
+          <div class="pipeline-step" data-step="guardrail">
+            <div class="step-icon">4</div>
+            <span>Guardrail</span>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="results hidden">
+          <div class="results-grid">
+            <!-- Left column: answer + review -->
+            <div class="results-main">
+              <div class="card answer-card">
+                <div class="card-header">
+                  <h3>Draft Answer</h3>
+                  <div id="status-badge" class="status-badge"></div>
+                </div>
+                <div id="answer-content" class="answer-content"></div>
+              </div>
+
+              <div id="human-review-panel" class="card review-card hidden">
+                <div class="review-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                  <div>
+                    <h3>Human Review Required</h3>
+                    <p>This response was flagged by the guardrail agent. Approve or reject to complete the audit trail.</p>
+                  </div>
+                </div>
+                <div class="review-actions">
+                  <button id="approve-btn" class="btn-success">Approve Response</button>
+                  <button id="reject-btn" class="btn-danger">Reject Response</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: metadata -->
+            <div class="results-sidebar">
+              <div class="card meta-card">
+                <h3>Routing</h3>
+                <dl class="meta-list">
+                  <div><dt>Classification</dt><dd id="meta-classification">—</dd></div>
+                  <div><dt>Pipeline Path</dt><dd id="meta-path">—</dd></div>
+                  <div><dt>Confidence</dt><dd id="meta-confidence">—</dd></div>
+                </dl>
+                <div class="confidence-bar-wrap">
+                  <div id="confidence-bar" class="confidence-bar"></div>
+                </div>
+              </div>
+
+              <div class="card sources-card">
+                <h3>Retrieved Sources <span id="source-count" class="count-badge">0</span></h3>
+                <div id="sources-list" class="sources-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="error-banner" class="error-banner hidden"></div>
+      </section>
+
+      <!-- Audit View -->
+      <section id="view-audit" class="view">
+        <header class="page-header">
+          <div>
+            <h2>Audit Trail</h2>
+            <p class="subtitle">Immutable log of all agent transitions and human review decisions</p>
+          </div>
+          <button id="refresh-audit-btn" class="btn-secondary">Refresh</button>
+        </header>
+        <div id="audit-timeline" class="audit-timeline"></div>
+      </section>
+
+      <!-- Docs View -->
+      <section id="view-docs" class="view">
+        <header class="page-header">
+          <div>
+            <h2>SOP Document Library</h2>
+            <p class="subtitle">Indexed documents available for RAG retrieval</p>
+          </div>
+        </header>
+        <div id="docs-grid" class="docs-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
